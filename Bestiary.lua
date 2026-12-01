@@ -165,18 +165,19 @@ local function Tooltip(row, _, tooltip)
 end
 ns.Applies, ns.Tooltip = Applies, Tooltip
 
--- The Extensions tab's page: the switch and how many lines a tooltip lists.
+-- The Extensions tab's page: how many lines a tooltip lists, then the
+-- switch (a page's dropdowns before its switches, 2026-11-30).
 local LINE_CHOICES = { { label = "4", value = 4 }, { label = "8", value = 8 }, { label = "12", value = 12 },
                        { label = L["OPT_LINES_ALL"], value = 0 } }
 local function Settings(page, kit)
     local below = kit.Title(page, L["EXT_NAME"], L["SETTINGS_HINT"])
+    local lines = kit.Choice(page, L["OPT_LINES"], LINE_CHOICES, MaxLines, function(v) Store().lines = v end,
+        nil, DEFAULT_LINES)
+    lines:SetPoint("TOPLEFT", below, "BOTTOMLEFT", -8, -8)
     local box = kit.Checkbox(page, L["OPT_SHOW"], Enabled, function(on)
         if on then Store().off = nil else Store().off = true end
     end)
-    box:SetPoint("TOPLEFT", below, "BOTTOMLEFT", 0, -8)
-    local lines = kit.Choice(page, L["OPT_LINES"], LINE_CHOICES, MaxLines, function(v) Store().lines = v end,
-        nil, DEFAULT_LINES)
-    lines:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, -8)
+    box:SetPoint("TOPLEFT", lines, "BOTTOMLEFT", 0, -4)
 end
 ns.Settings = Settings
 

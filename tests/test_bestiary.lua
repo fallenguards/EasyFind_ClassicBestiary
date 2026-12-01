@@ -186,11 +186,12 @@ timers[1]()
 check(redraws == 1, "the hovered row's tooltip drawn again")
 keys.ctrl = false
 
--- The settings page: a switch and the line count, read and written in EasyFind's saved data.
+-- The settings page: the line count, then the switch (a page's dropdowns
+-- before its switches, 2026-11-30), read and written in EasyFind's saved data.
 local kit = Kit()
 ns.Settings({}, kit)
-local box, choice = kit.made[2], kit.made[3]
-check(box and box.kind == "checkbox" and choice and choice.kind == "choice", "a switch and a choice under the title")
+local choice, box = kit.made[2], kit.made[3]
+check(box and box.kind == "checkbox" and choice and choice.kind == "choice", "a choice, then a switch, under the title")
 check(box.get() == true and choice.get() == 8, "on, eight lines, by default")
 box.set(false)
 check(ns.Applies({ npcID = 10 }) == false and EasyFind.db.classicBestiary.off == true, "switched off, no row is taken")
