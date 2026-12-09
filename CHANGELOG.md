@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.1] - 2026-12-09
+
+- Small alignment fixes on the settings page.
+
 ## [1.1.0] - 2026-11-13
 
 - Hold Classic Bestiary's details key over a creature in EasyFind's search results (Ctrl unless you chose another in Classic Bestiary's options): each ability's own text shows under it, with the spells it sets off. The tooltip says which key to hold.
