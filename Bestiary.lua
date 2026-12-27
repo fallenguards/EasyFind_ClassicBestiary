@@ -188,6 +188,10 @@ API.RegisterExtension({
     icon = ICON,
     keywords = { "bestiary", "abilities", "creature", "mob" },
     settings = Settings,
+    resetSettings = function()
+        local store = Store()
+        store.lines, store.off = nil, nil
+    end,
 })
 
 local events = CreateFrame("Frame")

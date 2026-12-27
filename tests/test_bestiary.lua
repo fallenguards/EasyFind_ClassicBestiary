@@ -202,6 +202,11 @@ lines = Lines(ns, 30)
 check(#lines == 2 + 4 + 1 + 1 and lines[7] == "and 8 more", "four lines listed")
 choice.set(0)
 check(#Lines(ns, 30) == 2 + 12 + 1, "all lines listed")
+-- Reset to default on its page: both back as a new install has them.
+box.set(false)
+registered.extension.resetSettings()
+check(box.get() == true and choice.get() == 8, "reset: on, eight lines")
+check(next(EasyFind.db.classicBestiary) == nil, "reset: nothing left saved")
 
 io.write(failures == 0 and "== bestiary tests: all passed ==\n" or ("== bestiary tests: " .. failures .. " failed ==\n"))
 os.exit(failures == 0 and 0 or 1)
