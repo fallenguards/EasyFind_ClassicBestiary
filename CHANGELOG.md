@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2] - 2026-12-28
+
+- "Reset to default" on the settings page now puts the page's settings back. The button was greyed out before.
+
 ## [1.1.1] - 2026-12-09
 
 - Small alignment fixes on the settings page.
