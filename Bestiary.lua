@@ -187,6 +187,7 @@ API.RegisterExtension({
     description = L["EXT_DESC"],
     icon = ICON,
     keywords = { "bestiary", "abilities", "creature", "mob" },
+    scope = "casts",
     settings = Settings,
     resetSettings = function()
         local store = Store()

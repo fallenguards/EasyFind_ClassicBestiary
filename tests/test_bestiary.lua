@@ -208,5 +208,44 @@ registered.extension.resetSettings()
 check(box.get() == true and choice.get() == 8, "reset: on, eight lines")
 check(next(EasyFind.db.classicBestiary) == nil, "reset: nothing left saved")
 
+-- Abilities as rows: one a name, its ranks together, only what EasyFind has
+-- creatures for; a click lists them, a click on one finds it on the map.
+do
+    local known = { [10] = "Diseased Wolf", [30] = "Old Warlock", [31] = "Old Warlock", [50] = false }
+    abilities[31] = { 101 }
+    abilities[50] = { 100 }
+    names[401] = "Shadow Bolt"
+    abilities[30] = { 401, 201 }
+    local shown, scoped, provider = nil, nil, nil
+    local walked = 0
+    EasyFind.API.HasCreature = function(id) walked = walked + 1 return known[id] and true or false end
+    EasyFind.API.CreatureName = function(id) return known[id] or nil end
+    EasyFind.API.ShowRows = function(key, title, rows) shown = { key = key, title = title, rows = rows } end
+    EasyFind.API.ShowScope = function(key, text) scoped = key .. " " .. text end
+    EasyFind.API.RegisterSearchProvider = function(def) provider = def end
+    assert(loadfile(ROOT .. "Abilities.lua"))("EasyFind_ClassicBestiary", ns)
+    check(provider and provider.extension == "classicbestiary" and provider.lowResults == true, "abilities are found by plain search")
+    check(provider.key ~= "abilities" and registered.extension.scope == provider.key, "a scope of their own, which the tile opens")
+    check(walked == 0, "nothing read at load")
+    local rows = provider.rows()
+    local byName = {}
+    for _, row in ipairs(rows) do byName[row.name] = row end
+    check(byName["Shadow Bolt"].searchCommandDesc == "3 creatures use it", "two ranks of one name are one row")
+    check(byName["Infected Bite"].searchCommandDesc == "1 creature uses it", "a creature EasyFind lacks is not counted")
+    check(rows[1].name < rows[2].name, "in name order")
+    provider.select(byName["Shadow Bolt"])
+    check(shown.title == "Shadow Bolt" and #shown.rows == 2, "a page of its creatures, one row a name")
+    check(ns.Applies(shown.rows[1]), "each with its abilities on hover")
+    provider.select(shown.rows[2])
+    check(scoped == "map Old Warlock", "a click finds the creature")
+    local spell
+    check(provider.tooltip(byName["Shadow Bolt"], { SetSpellByID = function(_, id) spell = id end }) == true and spell == 101,
+        "hovering an ability shows the spell")
+    check(provider.tooltip(shown.rows[1], {}) == false, "a creature row keeps the abilities tooltip")
+    walked = 0
+    provider.rows()
+    check(walked == 0, "the list is made once")
+end
+
 io.write(failures == 0 and "== bestiary tests: all passed ==\n" or ("== bestiary tests: " .. failures .. " failed ==\n"))
 os.exit(failures == 0 and 0 or 1)

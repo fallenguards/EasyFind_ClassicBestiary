@@ -13,3 +13,4 @@
 
 Locales\enUS.lua
 Bestiary.lua
+Abilities.lua
