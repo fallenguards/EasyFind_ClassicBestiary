@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-31
+
+- Search the name of a creature's ability to find every creature that uses it. Click the ability to list the creatures, then click one to find it on the map. Type @casts to search only these abilities. It needs EasyFind 5.8.0 or later.
+
 ## [1.1.2] - 2026-12-28
 
 - "Reset to default" on the settings page now puts the page's settings back. The button was greyed out before.
